@@ -9,8 +9,9 @@ enum GeoDistanceAlgorithm { haversine, vincenty }
 
 /// A utility class for sorting a list of items by their distance from a reference location.
 class GeoSort {
-  static const _haversine = Distance();
-  static const _vincenty = DistanceVincenty();
+  // Rounding is disabled because it would snap distances to whole kilometers.
+  static const _haversine = DistanceHaversine(roundResult: false);
+  static const _vincenty = DistanceVincenty(roundResult: false);
 
   /// Sorts the list of items by their distance from the reference location.
   ///
@@ -32,8 +33,9 @@ class GeoSort {
     int? maxElements,
     GeoDistanceAlgorithm algorithm = GeoDistanceAlgorithm.haversine,
   }) {
-    final Distance calc =
-        algorithm == GeoDistanceAlgorithm.vincenty ? _vincenty : _haversine;
+    final Distance calc = algorithm == GeoDistanceAlgorithm.vincenty
+        ? _vincenty
+        : _haversine;
     final ref = LatLng(latitude, longitude);
     final List<MapEntry<double, T>> distanceItemList = [];
 
@@ -43,11 +45,7 @@ class GeoSort {
 
       if (lat == null || long == null) continue;
 
-      final distanceKm = calc.as(
-        LengthUnit.Kilometer,
-        ref,
-        LatLng(lat, long),
-      );
+      final distanceKm = calc.as(LengthUnit.Kilometer, ref, LatLng(lat, long));
       if (maxDistance != null && distanceKm > maxDistance) continue;
       distanceItemList.add(MapEntry(distanceKm, item));
     }
