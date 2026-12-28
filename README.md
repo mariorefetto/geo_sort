@@ -10,7 +10,7 @@ Add to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  geo_sort: ^0.2.0
+  geo_sort: ^0.2.1
 ```
 
 Then run:
