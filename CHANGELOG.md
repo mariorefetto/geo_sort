@@ -1,3 +1,17 @@
+## 0.2.1
+
+* Updated minimum SDK to Flutter `>=3.50.0` and Dart `^3.14.0`.
+* Updated dependencies to their latest compatible versions (no API changes).
+* Updated `cupertino_icons` to `^2.0.0` in example.
+* Migrated example from the deprecated `package:flutter/material.dart` to `material_ui`.
+* Example now depends on the local `geo_sort` package via `path`.
+* Updated example Android tooling to Gradle 9.5.0, Android Gradle Plugin 9.3.1, Kotlin 2.4.20 and Java 17.
+* Example iOS and macOS projects now use Swift Package Manager; removed CocoaPods leftovers.
+* Updated example minimum versions to iOS 15.0 and macOS 12.0.
+
+* Fixed distances being rounded to whole kilometers, which returned nearby items in the wrong order and made fractional `maxDistance` values inaccurate.
+* Fixed `GeoDistanceAlgorithm.haversine` (the default) actually using the Vincenty formula.
+
 ## 0.2.0
 
 + Added `latlong2` as dependency, replacing the internal Haversine implementation.

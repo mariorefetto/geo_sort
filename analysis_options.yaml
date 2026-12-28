@@ -55,7 +55,6 @@ linter:
     unawaited_futures: true
     avoid_empty_else: true
     always_put_required_named_parameters_first: true
-    unnecessary_await_in_return: true
     unnecessary_late: true
     avoid_classes_with_only_static_members: false # utile per classi di utility
     # cascade_invocations: true
@@ -71,6 +70,7 @@ analyzer:
     - lib/**/*.freezed.dart
     - lib/**/*.mocks.dart
     - test/**/*.mocks.dart
+    - build/**
 
   errors:
     invalid_annotation_target: ignore
